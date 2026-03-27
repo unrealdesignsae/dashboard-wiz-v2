@@ -1,5 +1,5 @@
 // ============================================
-// DASHBOARD WIZ — Mock Data (No Backend)
+// DASHBOARD WIZ V2 — Enhanced Mock Data
 // ============================================
 
 export const MOCK_USER = {
@@ -9,6 +9,12 @@ export const MOCK_USER = {
   phone: '+971 50 123 4567',
   dob: '1995-03-15',
   role: 'employee' as const,
+  joinDate: '2026-01-15',
+  profileCompleteness: 94,
+  verifiedBadge: true,
+  currentRole: 'Senior UX/UI Designer',
+  location: 'Dubai, UAE',
+  skills: ['Figma', 'Adobe XD', 'UI Design', 'User Research', 'Prototyping', 'Design Systems'],
 };
 
 export const MOCK_CV_DATA = {
@@ -35,6 +41,45 @@ export const MOCK_LINKEDIN_DATA = {
   recentActivity: 'Published an article on Design Systems best practices',
 };
 
+// --- EMPLOYEE DASHBOARD ENHANCED DATA ---
+export const EMPLOYEE_NOTIFICATIONS = [
+  { id: 1, type: 'match' as const, text: 'New 96% match: Senior UX/UI Designer at Noon Digital', time: '2h ago', read: false },
+  { id: 2, type: 'interview' as const, text: 'Interview scheduled with Careem for Mar 28 at 2:00 PM', time: '5h ago', read: false },
+  { id: 3, type: 'application' as const, text: 'Your application to Amazon MENA was viewed', time: '1d ago', read: true },
+  { id: 4, type: 'match' as const, text: 'New 91% match: Product Designer at Careem', time: '1d ago', read: true },
+  { id: 5, type: 'system' as const, text: 'Profile verification complete! You are now visible to employers.', time: '2d ago', read: true },
+];
+
+export const EMPLOYEE_APPLICATIONS = [
+  { id: 1, jobTitle: 'Senior UX/UI Designer', company: 'Noon Digital', logo: '🟡', status: 'interview' as const, appliedDate: 'Mar 20', matchScore: 96 },
+  { id: 2, jobTitle: 'Product Designer', company: 'Careem', logo: '🟢', status: 'reviewed' as const, appliedDate: 'Mar 18', matchScore: 91 },
+  { id: 3, jobTitle: 'UX Lead', company: 'Amazon MENA', logo: '📦', status: 'applied' as const, appliedDate: 'Mar 22', matchScore: 88 },
+  { id: 4, jobTitle: 'Design Systems Lead', company: 'Majid Al Futtaim', logo: '🏙️', status: 'rejected' as const, appliedDate: 'Mar 10', matchScore: 83 },
+];
+
+export const EMPLOYEE_SAVED_JOBS = [
+  { id: 10, title: 'Head of Design', company: 'Dubizzle', logo: '🔴', matchScore: 79 },
+  { id: 11, title: 'UX Researcher', company: 'Emirates NBD', logo: '🏦', matchScore: 76 },
+];
+
+export const EMPLOYEE_ACTIVITY = [
+  { date: 'Mar 25', action: 'Applied to Senior UX/UI Designer at Noon Digital' },
+  { date: 'Mar 24', action: 'Profile viewed by 3 employers' },
+  { date: 'Mar 22', action: 'Applied to UX Lead at Amazon MENA' },
+  { date: 'Mar 20', action: 'Completed AI Video Interview' },
+  { date: 'Mar 18', action: 'Applied to Product Designer at Careem' },
+  { date: 'Mar 15', action: 'Verification complete - profile is now live' },
+];
+
+export const EMPLOYEE_SKILL_SCORES = [
+  { skill: 'UI Design', score: 95 },
+  { skill: 'User Research', score: 88 },
+  { skill: 'Prototyping', score: 92 },
+  { skill: 'Design Systems', score: 85 },
+  { skill: 'Figma', score: 98 },
+  { skill: 'Leadership', score: 72 },
+];
+
 export const MOCK_JOBS = [
   {
     id: 1,
@@ -44,11 +89,14 @@ export const MOCK_JOBS = [
     location: 'Dubai, UAE',
     type: 'Full-time',
     remote: 'Hybrid',
-    salary: 'AED 22,000 – 28,000',
+    salary: 'AED 22,000 - 28,000',
     matchScore: 96,
     skills: ['Figma', 'UI Design', 'Design Systems', 'User Research'],
     posted: '2 days ago',
     description: 'Join our growing design team to create world-class experiences for millions of users across the MENA region.',
+    benefits: ['Health Insurance', 'Annual Flights', 'Gym Membership', 'Remote Fridays'],
+    teamSize: 12,
+    urgency: 'high' as const,
   },
   {
     id: 2,
@@ -58,11 +106,14 @@ export const MOCK_JOBS = [
     location: 'Dubai, UAE',
     type: 'Full-time',
     remote: 'On-site',
-    salary: 'AED 20,000 – 25,000',
+    salary: 'AED 20,000 - 25,000',
     matchScore: 91,
     skills: ['Figma', 'Prototyping', 'User Research', 'Product Strategy'],
     posted: '3 days ago',
     description: 'Help define the future of urban transportation through thoughtful, user-centered design.',
+    benefits: ['Stock Options', 'Health Insurance', 'Learning Budget'],
+    teamSize: 8,
+    urgency: 'medium' as const,
   },
   {
     id: 3,
@@ -72,11 +123,14 @@ export const MOCK_JOBS = [
     location: 'Dubai, UAE',
     type: 'Full-time',
     remote: 'Hybrid',
-    salary: 'AED 30,000 – 38,000',
+    salary: 'AED 30,000 - 38,000',
     matchScore: 88,
     skills: ['Design Leadership', 'Figma', 'Usability Testing', 'Agile'],
     posted: '5 days ago',
     description: "Lead a team of designers in shaping the customer experience across Amazon's MENA marketplace.",
+    benefits: ['RSU', 'Relocation Support', 'Health Insurance', 'Sign-on Bonus'],
+    teamSize: 20,
+    urgency: 'medium' as const,
   },
   {
     id: 4,
@@ -86,11 +140,14 @@ export const MOCK_JOBS = [
     location: 'Dubai, UAE',
     type: 'Full-time',
     remote: 'Remote',
-    salary: 'AED 18,000 – 22,000',
+    salary: 'AED 18,000 - 22,000',
     matchScore: 85,
     skills: ['Figma', 'Adobe XD', 'Mobile Design', 'Prototyping'],
     posted: '1 week ago',
     description: 'Design intuitive and delightful ordering experiences for food and grocery delivery.',
+    benefits: ['Remote Work', 'Health Insurance', 'Annual Bonus'],
+    teamSize: 6,
+    urgency: 'low' as const,
   },
   {
     id: 5,
@@ -100,11 +157,14 @@ export const MOCK_JOBS = [
     location: 'Dubai, UAE',
     type: 'Full-time',
     remote: 'Hybrid',
-    salary: 'AED 25,000 – 32,000',
+    salary: 'AED 25,000 - 32,000',
     matchScore: 83,
     skills: ['Design Systems', 'Figma', 'Component Libraries', 'Documentation'],
     posted: '1 week ago',
     description: 'Build and maintain a world-class design system used by 30+ product teams.',
+    benefits: ['Health Insurance', 'Education Fund', 'Annual Flights'],
+    teamSize: 15,
+    urgency: 'low' as const,
   },
   {
     id: 6,
@@ -114,12 +174,49 @@ export const MOCK_JOBS = [
     location: 'Abu Dhabi, UAE',
     type: 'Full-time',
     remote: 'On-site',
-    salary: 'AED 19,000 – 24,000',
+    salary: 'AED 19,000 - 24,000',
     matchScore: 81,
     skills: ['UX Strategy', 'User Research', 'Workshop Facilitation', 'Adobe Suite'],
     posted: '10 days ago',
     description: "Drive user experience strategy for du's digital transformation initiatives.",
+    benefits: ['Health Insurance', 'Transport Allowance', 'Performance Bonus'],
+    teamSize: 10,
+    urgency: 'low' as const,
   },
+];
+
+// --- EMPLOYER DASHBOARD ENHANCED DATA ---
+export const EMPLOYER_COMPANY = {
+  name: 'TechVision MENA',
+  logo: '🚀',
+  industry: 'Technology',
+  openRoles: 4,
+  totalApplicants: 127,
+  hiredThisMonth: 2,
+  avgTimeToHire: '18 days',
+};
+
+export const EMPLOYER_PIPELINE = [
+  { stage: 'New Applications', count: 42, color: '#6366f1' },
+  { stage: 'Screening', count: 28, color: '#8b5cf6' },
+  { stage: 'Interview', count: 12, color: '#06b6d4' },
+  { stage: 'Offer', count: 4, color: '#10b981' },
+  { stage: 'Hired', count: 2, color: '#f59e0b' },
+];
+
+export const EMPLOYER_OPEN_ROLES = [
+  { id: 1, title: 'Senior Frontend Engineer', department: 'Engineering', applicants: 34, daysOpen: 12, priority: 'high' as const },
+  { id: 2, title: 'Data Scientist', department: 'AI/ML', applicants: 28, daysOpen: 8, priority: 'high' as const },
+  { id: 3, title: 'Product Designer', department: 'Design', applicants: 41, daysOpen: 15, priority: 'medium' as const },
+  { id: 4, title: 'DevOps Engineer', department: 'Infrastructure', applicants: 24, daysOpen: 20, priority: 'low' as const },
+];
+
+export const EMPLOYER_RECENT_ACTIVITY = [
+  { id: 1, text: 'Sara Al Mansouri accepted interview invite', time: '1h ago', type: 'success' as const },
+  { id: 2, text: 'New high-match candidate: Mohammed Al Farsi (91%)', time: '3h ago', type: 'match' as const },
+  { id: 3, text: 'Lena Kowalski completed technical assessment (88%)', time: '5h ago', type: 'assessment' as const },
+  { id: 4, text: 'Interview with James Okafor rescheduled to Apr 1', time: '1d ago', type: 'info' as const },
+  { id: 5, text: 'Fatima Hassan declined offer for Data Scientist', time: '2d ago', type: 'warning' as const },
 ];
 
 export const MOCK_CANDIDATES = [
@@ -133,7 +230,13 @@ export const MOCK_CANDIDATES = [
     experience: '7 years',
     education: "Master's in CS, NYUAD",
     salary: 'AED 28,000/month',
+    location: 'Dubai, UAE',
+    availability: 'Immediate',
     scores: { cv: 96, linkedin: 92, certificates: 90, assessment: 98, interview: 95 },
+    status: 'interview' as const,
+    appliedFor: 'Senior Frontend Engineer',
+    lastActive: '2h ago',
+    topStrengths: ['System Architecture', 'React Performance', 'Team Leadership'],
   },
   {
     id: 2,
@@ -145,7 +248,13 @@ export const MOCK_CANDIDATES = [
     experience: '5 years',
     education: "Bachelor's in Statistics, UAE University",
     salary: 'AED 24,000/month',
+    location: 'Abu Dhabi, UAE',
+    availability: '2 weeks notice',
     scores: { cv: 88, linkedin: 94, certificates: 95, assessment: 90, interview: 89 },
+    status: 'screening' as const,
+    appliedFor: 'Data Scientist',
+    lastActive: '5h ago',
+    topStrengths: ['ML Model Development', 'Statistical Analysis', 'Python Expertise'],
   },
   {
     id: 3,
@@ -157,7 +266,13 @@ export const MOCK_CANDIDATES = [
     experience: '4 years',
     education: "Bachelor's in HCI, KU Leuven",
     salary: 'AED 20,000/month',
+    location: 'Dubai, UAE',
+    availability: '1 month notice',
     scores: { cv: 90, linkedin: 85, certificates: 80, assessment: 88, interview: 91 },
+    status: 'new' as const,
+    appliedFor: 'Product Designer',
+    lastActive: '1d ago',
+    topStrengths: ['Design Systems', 'User Testing', 'Visual Design'],
   },
   {
     id: 4,
@@ -169,7 +284,49 @@ export const MOCK_CANDIDATES = [
     experience: '6 years',
     education: "Bachelor's in IT, University of Lagos",
     salary: 'AED 26,000/month',
+    location: 'Sharjah, UAE',
+    availability: 'Immediate',
     scores: { cv: 85, linkedin: 80, certificates: 88, assessment: 85, interview: 82 },
+    status: 'screening' as const,
+    appliedFor: 'DevOps Engineer',
+    lastActive: '3d ago',
+    topStrengths: ['Cloud Infrastructure', 'CI/CD Pipelines', 'Container Orchestration'],
+  },
+  {
+    id: 5,
+    name: 'Aisha Rahman',
+    role: 'Frontend Developer',
+    avatar: '👩‍💻',
+    matchScore: 92,
+    skills: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'GraphQL'],
+    experience: '4 years',
+    education: "Bachelor's in Software Engineering, AUS",
+    salary: 'AED 22,000/month',
+    location: 'Dubai, UAE',
+    availability: '2 weeks notice',
+    scores: { cv: 94, linkedin: 90, certificates: 88, assessment: 95, interview: 93 },
+    status: 'offer' as const,
+    appliedFor: 'Senior Frontend Engineer',
+    lastActive: '1h ago',
+    topStrengths: ['React Architecture', 'Performance Optimization', 'TypeScript Mastery'],
+  },
+  {
+    id: 6,
+    name: 'Raj Patel',
+    role: 'Full-Stack Developer',
+    avatar: '👨‍💻',
+    matchScore: 80,
+    skills: ['Vue.js', 'Python', 'Django', 'PostgreSQL', 'Docker'],
+    experience: '3 years',
+    education: "Bachelor's in CS, IIT Bombay",
+    salary: 'AED 18,000/month',
+    location: 'Dubai, UAE',
+    availability: 'Immediate',
+    scores: { cv: 82, linkedin: 78, certificates: 75, assessment: 84, interview: 80 },
+    status: 'new' as const,
+    appliedFor: 'Senior Frontend Engineer',
+    lastActive: '2d ago',
+    topStrengths: ['Full-Stack Development', 'API Design', 'Database Optimization'],
   },
 ];
 
@@ -243,7 +400,7 @@ export const ASSESSMENT_QUESTIONS = [
     question: 'Which approach is most effective when designing for an audience with diverse technical literacy levels?',
     options: [
       'Design for the most advanced users to future-proof the product',
-      'Conduct progressive disclosure — reveal complexity only when needed',
+      'Conduct progressive disclosure - reveal complexity only when needed',
       'Remove all advanced features and simplify everything',
       'Add a help tooltip to every element',
     ],
